@@ -1,220 +1,312 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO Books | Graph Theory Lesson 01</title>
+<meta name="theme-color" content="#101827">
+<title>GATE MASTERY | Graph Theory — Lesson 01</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
 :root{
-  --navy:#101a2c;
-  --navy2:#1c2d47;
-  --gold:#d6ad63;
-  --paper:#fffaf0;
-  --ink:#292d35;
-  --muted:#77736b;
-  --line:#e5ddcd;
+ --bg:#101827;--bg2:#17253a;--gold:#d9b574;--gold2:#f0d9a8;
+ --paper:#fffaf1;--ink:#292e38;--muted:#827c71;
+ --line:#e8dfce;--blue:#263f61;--green:#477a5a;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--navy);color:white;
-  font-family:Arial,sans-serif;
+ margin:0;background:var(--bg);color:#fff;
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
 }
-header{
-  min-height:65px;padding:12px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;background:#0a1220;border-bottom:1px solid #33435b;
-}
-.brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:21px}
-.brand small{display:block;font-size:10px;color:#b9c4d2;letter-spacing:2px;margin-top:4px}
 button,input{font:inherit}
-button{
-  background:var(--navy2);color:white;border:1px solid #52647b;
-  border-radius:7px;padding:10px 14px;cursor:pointer;
+button{cursor:pointer}
+.topbar{
+ height:76px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;background:#0b1220;
+ border-bottom:1px solid #344258;position:sticky;top:0;z-index:30;
 }
-button:hover{background:#344b6a}
-button.gold{background:var(--gold);color:#172237;border-color:var(--gold);font-weight:bold}
-.progress-track{height:4px;background:#293b53}
-.progress{height:4px;background:var(--gold);width:0;transition:.3s}
-.toolbar{
-  display:flex;justify-content:center;align-items:center;
-  flex-wrap:wrap;gap:8px;padding:15px 8px;
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:40px;height:40px;border:1px solid var(--gold);
+ display:grid;place-items:center;color:var(--gold);font-size:22px;
+ border-radius:12px;transform:rotate(-5deg);
 }
-.toolbar input{
-  width:55px;padding:9px;border-radius:6px;border:1px solid #64748b;
-  background:#0c1728;color:white;text-align:center;
+.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}
+.brand-name small{display:block;font-size:9px;color:#aab6c7;letter-spacing:3px;margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{
+ border:1px solid #52637a;background:#1b2a40;color:#fff;
+ border-radius:9px;padding:10px 14px;transition:.25s;
 }
-main{padding:10px 14px 35px}
+.btn:hover{background:#344b69;transform:translateY(-2px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#172236;font-weight:800}
+.btn.icon{width:40px;height:40px;padding:0;font-size:17px}
+.progress-area{height:3px;background:#293950}
+.progress-bar{height:3px;background:var(--gold);width:0;transition:width .4s}
+.hero-strip{
+ max-width:1150px;margin:23px auto 0;padding:0 20px;
+ display:flex;justify-content:space-between;align-items:center;
+ color:#aab7c8;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+}
+.hero-strip strong{color:var(--gold);font-weight:700}
+.reading-toolbar{
+ position:sticky;top:76px;z-index:20;
+ display:flex;justify-content:center;align-items:center;gap:7px;
+ padding:12px;background:#121e30eF;backdrop-filter:blur(15px);
+ border-bottom:1px solid #2c3b50;flex-wrap:wrap;
+}
+.reading-toolbar .btn{padding:8px 12px;font-size:13px}
+.page-count{font-size:13px;color:#c4ccda}
+.page-count input{
+ width:46px;background:#0b1525;color:white;border:1px solid #53647b;
+ padding:7px;border-radius:6px;text-align:center;
+}
+.book-stage{padding:20px 20px 45px;perspective:2400px}
 .book{
-  width:min(1120px,100%);margin:10px auto;
-  display:grid;grid-template-columns:1fr 1fr;
-  perspective:1800px;filter:drop-shadow(0 20px 28px #0008);
+ width:min(1180px,100%);margin:auto;display:grid;
+ grid-template-columns:1fr 1fr;position:relative;
+ filter:drop-shadow(0 25px 40px #0008);
+ transform-style:preserve-3d;
+}
+.book:after{
+ content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;
+ transform:translateX(-50%);z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,#0005,#fff3 40%,#0004 70%,#fff2);
 }
 .page{
-  position:relative;min-height:700px;padding:55px 55px 65px;
-  background:var(--paper);color:var(--ink);
-  font-family:Georgia,"Times New Roman",serif;
-  font-size:18px;line-height:1.75;overflow-y:auto;
+ min-width:0;min-height:735px;height:min(78vh,850px);
+ position:relative;padding:60px clamp(28px,5vw,65px) 72px;
+ background:var(--paper);color:var(--ink);
+ font-family:'Playfair Display',Georgia,serif;
+ font-size:17px;line-height:1.85;overflow-y:auto;
+ scrollbar-width:thin;scrollbar-color:#d5c6aa transparent;
 }
-.page.left{border-radius:9px 0 0 9px;border-right:1px solid var(--line)}
-.page.right{border-radius:0 9px 9px 0}
-.page h1{font-size:34px;line-height:1.2;color:#203956}
-.page h2{font-size:26px;color:#203956;border-bottom:2px solid var(--gold);padding-bottom:9px}
-.page h3{font-size:21px;color:#315273;margin-top:26px}
-.page p{margin:12px 0}
+.page.left{border-radius:12px 0 0 12px;border-right:1px solid #ddd1bc}
+.page.right{border-radius:0 12px 12px 0}
+.page h1{font-size:clamp(28px,3vw,39px);line-height:1.2;color:#1e3552;margin-top:0}
+.page h2{font-size:26px;color:#1e3552;border-bottom:1px solid #d8bd8b;padding-bottom:12px}
+.page h3{font-size:20px;color:#31516f;margin-top:26px}
+.page p{margin:14px 0}
 .page li{margin:9px 0}
 .page-number{
-  position:absolute;bottom:20px;left:0;width:100%;
-  text-align:center;color:#9c927e;font-size:13px;
+ position:absolute;bottom:23px;left:0;width:100%;text-align:center;
+ font:12px 'DM Sans',sans-serif;color:#a39a89;letter-spacing:2px;
 }
+.page-number:before{content:"—  "}
+.page-number:after{content:"  —"}
 .cover{
-  min-height:575px;border:7px double var(--gold);
-  background:linear-gradient(145deg,#14243d,#304c70);
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;color:white;padding:30px;
+ min-height:590px;height:100%;border:1px solid #cba96b;
+ outline:5px solid #263d5a;outline-offset:-12px;
+ background:
+ radial-gradient(ellipse at 50% 42%,#385477 0%,transparent 62%),
+ linear-gradient(145deg,#111e32,#243e5d 60%,#132238);
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:35px;color:white;
+ position:relative;overflow:hidden;
 }
-.cover .symbol{font-size:65px;color:var(--gold)}
-.cover h1{font-size:54px;color:var(--gold);letter-spacing:6px}
-.cover h2{color:white;border:0;font-size:28px}
-.cover p{color:#e8dfce}
-.eyebrow{
-  color:#a67b35;font-family:Arial,sans-serif;font-size:12px;
-  font-weight:bold;letter-spacing:2px;text-transform:uppercase;
+.cover:before,.cover:after{
+ content:"";position:absolute;width:280px;height:280px;
+ border:1px solid #d9b57435;border-radius:50%;
 }
+.cover:before{top:-140px;left:-140px}
+.cover:after{bottom:-140px;right:-140px}
+.cover-emblem{
+ width:82px;height:82px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-size:35px;margin-bottom:30px;
+ box-shadow:0 0 30px #d9b57424;
+}
+.cover-kicker{font:11px 'DM Sans',sans-serif;letter-spacing:5px;color:var(--gold2)}
+.cover h1{font-size:clamp(35px,5vw,57px);letter-spacing:5px;color:#f2d7a0;margin:23px 0}
+.cover h2{border:0;color:#fff;font-size:24px;letter-spacing:2px}
+.cover p{font:14px 'DM Sans',sans-serif;color:#d5ddeb;max-width:380px}
+.cover-bottom{position:absolute;bottom:42px;font:10px 'DM Sans',sans-serif;letter-spacing:3px;color:#d9bd86}
+.section-label{
+ display:inline-flex;align-items:center;gap:8px;
+ font:700 10px 'DM Sans',sans-serif;letter-spacing:2px;
+ color:#9a7136;text-transform:uppercase;margin-bottom:16px;
+}
+.section-label:before{content:"";width:22px;height:1px;background:#b18b50}
 .callout{
-  background:#f0eee7;border-left:4px solid #c59b51;
-  padding:15px 18px;margin:20px 0;border-radius:4px;
+ background:#f2eee5;border-left:4px solid #c7a05b;
+ padding:16px 19px;margin:21px 0;border-radius:0 8px 8px 0;
 }
 .formula{
-  background:#edf1f5;color:#203956;border-radius:7px;
-  padding:17px;text-align:center;font-size:23px;
-  font-weight:bold;margin:18px 0;
+ background:linear-gradient(135deg,#edf1f5,#e4eaf0);
+ color:#203b5c;border:1px solid #dce3e9;
+ border-radius:9px;padding:18px;text-align:center;
+ font-size:22px;font-weight:700;margin:20px 0;
+ box-shadow:0 5px 15px #1a30400b;
 }
 .example{
-  border:1px solid #d8cfbd;border-radius:8px;
-  padding:17px;margin:20px 0;
+ border:1px solid #ded4c3;border-radius:10px;padding:19px;margin:20px 0;
+ background:#fffdf8;
 }
-.example-title{font-weight:bold;color:#a47a34}
+.example-title{font:800 11px 'DM Sans',sans-serif;color:#a77b38;letter-spacing:2px;text-transform:uppercase}
 .diagram{
-  margin:20px 0;padding:15px;background:#f2f0e9;
-  border-radius:8px;text-align:center;
+ background:#f3f0e9;border-radius:10px;padding:18px;
+ margin:20px 0;text-align:center;border:1px solid #e6dfd1;
 }
 .diagram svg{max-width:100%;height:auto}
-.diagram-caption{font-size:13px;color:#777}
-table{border-collapse:collapse;width:100%;margin:15px 0;font-size:16px}
-th,td{border:1px solid #d8d0c1;padding:10px;text-align:center}
-th{background:#e9e5dc;color:#203956}
-.steps{counter-reset:step;list-style:none;padding:0}
-.steps li{counter-increment:step;padding:10px 10px 10px 45px;position:relative}
+.diagram-caption{font:12px 'DM Sans',sans-serif;color:#81796c;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin:18px 0;font:14px 'DM Sans',sans-serif}
+th,td{border:1px solid #ded6c8;padding:11px;text-align:center}
+th{background:#e9e5dc;color:#263d5a}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 8px 10px 45px;position:relative}
 .steps li:before{
-  content:counter(step);position:absolute;left:0;top:8px;
-  width:28px;height:28px;background:#243d5d;color:white;
-  border-radius:50%;text-align:center;line-height:28px;
+ content:counter(s);position:absolute;left:0;top:8px;
+ width:28px;height:28px;border-radius:9px;
+ background:#243e5d;color:#fff;display:grid;place-items:center;
+ font:700 13px 'DM Sans',sans-serif;
 }
 .question{
-  padding:18px;border:1px solid #d8cfbd;border-radius:8px;margin:18px 0;
+ background:#fffdf8;border:1px solid #e1d8c9;border-radius:11px;
+ padding:19px;margin:19px 0;
 }
+.question-title{font:700 15px 'DM Sans',sans-serif;line-height:1.6}
 .question button{
-  display:block;width:100%;text-align:left;margin:8px 0;
-  background:#e9edf2;color:#263b55;border-color:#cdd4dc;
+ display:block;width:100%;text-align:left;margin:9px 0;
+ padding:11px 14px;background:#edf0f3;color:#2c4058;
+ border:1px solid #d9e0e5;border-radius:7px;
+ font:14px 'DM Sans',sans-serif;transition:.2s;
 }
-.question button:hover{background:#d8e2ed}
-.answer{display:none;padding:13px;background:#e9f1e6;border-radius:6px;margin-top:12px;color:#263d2b}
+.question button:hover:not(:disabled){background:#dce6ef}
+.question button:disabled{cursor:default;opacity:.85}
+.answer{
+ display:none;margin-top:12px;padding:13px;border-radius:8px;
+ background:#e7f1e7;color:#2e5036;font:14px 'DM Sans',sans-serif;
+}
 .answer.show{display:block}
 .toc{
-  position:fixed;z-index:20;top:0;left:-330px;width:310px;
-  height:100vh;overflow:auto;padding:22px;background:#111e31;
-  transition:left .3s;box-shadow:10px 0 30px #0008;
+ position:fixed;z-index:50;top:0;left:-360px;width:330px;height:100vh;
+ background:#101c2e;padding:25px;overflow-y:auto;transition:left .35s;
+ box-shadow:15px 0 45px #0007;
 }
 .toc.open{left:0}
-.toc h2{color:var(--gold)}
-.toc button{width:100%;display:block;text-align:left;margin:7px 0}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:19}
-.overlay.show{display:block}
-.footer{text-align:center;padding:15px;color:#aab5c5;font-size:12px}
-.turn-next{animation:next .55s ease}
-.turn-prev{animation:prev .55s ease}
-@keyframes next{
-  0%{transform:rotateY(0);opacity:1}
-  50%{transform:rotateY(-10deg);opacity:.6}
-  100%{transform:rotateY(0);opacity:1}
+.toc h2{font-family:'Playfair Display',serif;color:var(--gold)}
+.toc p{font-size:12px;color:#9eacbf}
+.toc button{
+ display:block;width:100%;text-align:left;margin:7px 0;
+ background:#1a2b42;border:1px solid #354961;
 }
-@keyframes prev{
-  0%{transform:rotateY(0);opacity:1}
-  50%{transform:rotateY(10deg);opacity:.6}
-  100%{transform:rotateY(0);opacity:1}
+.toc button.selected{border-color:var(--gold);color:var(--gold)}
+.overlay{display:none;position:fixed;inset:0;z-index:49;background:#0009}
+.overlay.show{display:block}
+.bottom-info{
+ max-width:1150px;margin:0 auto 30px;padding:0 20px;
+ display:flex;justify-content:space-between;gap:10px;
+ color:#9eacbf;font:12px 'DM Sans',sans-serif;flex-wrap:wrap;
+}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:#263d5a;color:white;padding:12px 20px;
+ border:1px solid #d9b574;border-radius:30px;
+ opacity:0;pointer-events:none;transition:.3s;z-index:100;
+ font:13px 'DM Sans',sans-serif;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reader-dark .page{background:#202b39;color:#e9edf1}
+.reader-dark .page h1,.reader-dark .page h2,.reader-dark .page h3{color:#d6dfec}
+.reader-dark .formula,.reader-dark .callout,.reader-dark .diagram,
+.reader-dark .example,.reader-dark .question{background:#2b394a;color:#edf1f6;border-color:#48566a}
+.reader-dark th{background:#34465b;color:white}
+.reader-dark td{border-color:#526174}
+.reader-dark .question button{background:#3a4b60;color:white;border-color:#52647b}
+.reader-dark .answer{background:#294637;color:#e4f4e7}
+.turn-next{animation:flipNext .7s ease}
+.turn-prev{animation:flipPrev .7s ease}
+@keyframes flipNext{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(-13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
+}
+@keyframes flipPrev{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
 }
 @media(max-width:760px){
-  header{padding:12px}
-  .book{display:block;min-height:70vh}
-  .page{display:none;min-height:75vh;padding:32px 24px 60px;border-radius:8px!important}
-  .page.active{display:block}
-  .page h1{font-size:29px}
-  .page h2{font-size:24px}
-  .page:after{display:none}
-  .toolbar{gap:6px;padding:12px 5px}
-  button{padding:9px 10px}
-  main{padding:5px 8px}
+ .topbar{height:65px;padding:0 13px}
+ .brand-name{font-size:14px}
+ .top-actions .desktop-only{display:none}
+ .reading-toolbar{top:65px;padding:9px 5px;gap:5px}
+ .reading-toolbar .btn{padding:8px 10px;font-size:12px}
+ .book{display:block;min-height:75vh}
+ .book:after{display:none}
+ .page{display:none;min-height:75vh;height:auto;padding:35px 25px 65px;border-radius:10px!important;font-size:17px}
+ .page.active{display:block}
+ .page h1{font-size:30px}
+ .page h2{font-size:24px}
+ .cover{min-height:67vh}
+ .hero-strip{margin-top:15px;font-size:10px}
+ .book-stage{padding:10px 9px 25px}
+ .bottom-info{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">LEO BOOKS
-    <small>GATE COMPUTER SCIENCE</small>
-  </div>
-  <div>
-    <button onclick="toggleTOC()">☰ Contents</button>
-    <button onclick="bookmark()">☆ Bookmark</button>
-  </div>
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">✦</div>
+  <div class="brand-name">GATE MASTERY<small>THE DIGITAL LEARNING LIBRARY</small></div>
+ </div>
+ <div class="top-actions">
+  <button class="btn desktop-only" onclick="showBookmarks()">☆ Saved pages</button>
+  <button class="btn" onclick="toggleTOC()">☰ Contents</button>
+ </div>
 </header>
 
-<div class="progress-track"><div class="progress" id="progress"></div></div>
+<div class="progress-area"><div class="progress-bar" id="progress"></div></div>
 
-<div class="toolbar">
-  <button onclick="font(-1)">A−</button>
-  <button onclick="font(1)">A+</button>
-  <button onclick="previous()">← Back</button>
-  <span>Page</span>
-  <input type="number" id="pageInput" min="1" value="1">
-  <span id="total"></span>
-  <button onclick="go()">Go</button>
-  <button class="gold" onclick="next()">Next →</button>
+<div class="hero-strip">
+ <span><strong>Computer Science</strong> / Discrete Mathematics</span>
+ <span>Volume 01 · Lesson 01</span>
 </div>
 
-<main>
-  <div class="book" id="book"></div>
+<nav class="reading-toolbar">
+ <button class="btn icon" title="Decrease font" onclick="changeFont(-1)">A−</button>
+ <button class="btn icon" title="Increase font" onclick="changeFont(1)">A+</button>
+ <button class="btn icon" title="Toggle reading mode" onclick="toggleTheme()">◐</button>
+ <button class="btn icon" title="Bookmark this page" onclick="bookmark()">☆</button>
+ <button class="btn" onclick="previous()">← Previous</button>
+ <span class="page-count"><input id="pageInput" type="number" min="1" value="1"> / <span id="total"></span></span>
+ <button class="btn gold" onclick="go()">Go</button>
+ <button class="btn gold" onclick="next()">Next →</button>
+</nav>
+
+<main class="book-stage">
+ <div class="book" id="book"></div>
 </main>
 
-<div class="footer">LEO • GATE DISCRETE MATHEMATICS • LESSON 01</div>
+<div class="bottom-info">
+ <span>Use ← → arrow keys to turn pages</span>
+ <span>Swipe left or right on mobile</span>
+ <span id="savedStatus">Your reading progress is saved automatically</span>
+</div>
 
-<div class="overlay" id="overlay" onclick="toggleTOC()"></div>
 <aside class="toc" id="toc">
-  <h2>LESSON CONTENTS</h2>
-  <div id="tocList"></div>
-  <button onclick="toggleTOC()">Close ×</button>
+ <h2>Book Contents</h2>
+ <p>Choose a section to jump directly to that page.</p>
+ <div id="tocList"></div>
+ <button class="btn" onclick="toggleTOC()" style="margin-top:20px">Close contents ×</button>
 </aside>
+<div class="overlay" id="overlay" onclick="toggleTOC()"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-const pages = [
-{
-cover:true,
-title:"GRAPH THEORY",
-subtitle:"LESSON 01",
-description:"Fundamentals • Degree • Handshaking Theorem",
-tag:"DISCRETE MATHEMATICS"
-},
-{
-title:"Lesson Roadmap",
-body:`
-<div class="eyebrow">LESSON 01 • OVERVIEW</div>
-<h2>What You Will Learn</h2>
+const pages=[
+{cover:true,title:"GRAPH THEORY",subtitle:"LESSON 01",description:"Fundamentals · Degree · Handshaking Theorem",tag:"DISCRETE MATHEMATICS"},
+{title:"Lesson Roadmap",body:`
+<div class="section-label">Lesson 01 · Overview</div>
+<h1>Welcome to Graph Theory</h1>
 <p>This lesson introduces the basic language of Graph Theory and one of its most important results: the Handshaking Lemma.</p>
+<h2>What You Will Learn</h2>
 <ol class="steps">
 <li>GATE syllabus and approximate weightage</li>
 <li>Basic definition of a graph</li>
@@ -225,272 +317,77 @@ body:`
 <li>Handshaking Theorem</li>
 <li>GATE-style solved problems</li>
 </ol>
-<div class="callout"><b>Learning objective:</b> By the end of this lesson, you should be able to calculate vertex degrees, count loops correctly and solve problems using the Handshaking Lemma.</div>`
-},
-{
-title:"1. Syllabus & Weightage Overview",
-body:`
-<div class="eyebrow">GATE EXAM ORIENTATION</div>
-<h2>Discrete Mathematics — Weightage</h2>
-<p>Discrete Mathematics (DM), together with Engineering Mathematics (EM), contributes approximately <b>15 marks</b> in the GATE CS examination, based on the estimate in these lecture notes.</p>
+<div class="callout"><b>Learning objective:</b> Calculate vertex degrees, count loops correctly and solve problems using the Handshaking Lemma.</div>`},
+{title:"Syllabus & Weightage Overview",body:`
+<div class="section-label">01 · Exam orientation</div>
+<h1>Discrete Mathematics</h1>
+<p>Discrete Mathematics (DM), together with Engineering Mathematics (EM), contributes approximately <b>15 marks</b> in the GATE CS examination, based on the estimates in these lecture notes.</p>
 <div class="formula">Engineering Mathematics ≈ 6 marks<br>Discrete Mathematics ≈ 9 marks</div>
-<h3>Topic-wise approximate weightage</h3>
-<table>
-<tr><th>Topic</th><th>Approximate marks</th></tr>
-<tr><td>Graph Theory</td><td>4–6</td></tr>
-<tr><td>Logic</td><td>2–4</td></tr>
-<tr><td>Set Theory</td><td>2–4</td></tr>
-<tr><td>Combinatorics</td><td>2–4</td></tr>
-</table>
+<h2>Topic-wise approximate weightage</h2>
+<table><tr><th>Topic</th><th>Approx. marks</th></tr>
+<tr><td>Graph Theory</td><td>4–6</td></tr><tr><td>Logic</td><td>2–4</td></tr>
+<tr><td>Set Theory</td><td>2–4</td></tr><tr><td>Combinatorics</td><td>2–4</td></tr></table>
 <div class="callout"><b>Reference:</b> Kenneth H. Rosen, Discrete Mathematics and Its Applications.</div>
-<p class="diagram-caption">These are approximate lecture-note estimates, not guaranteed marks or an official fixed distribution.</p>`
-},
-{
-title:"2. Graph Theory — Core Connection",
-body:`
-<div class="eyebrow">BIG PICTURE</div>
-<h2>Problem → Graph → Algorithm</h2>
+<p class="diagram-caption">These are approximate lecture-note estimates, not guaranteed marks or an official fixed distribution.</p>`},
+{title:"Graph Theory — Core Connection",body:`
+<div class="section-label">02 · Big picture</div>
+<h1>Problem → Graph → Algorithm</h1>
 <p>Many real-world and computer science problems can be represented using graphs.</p>
 <div class="diagram">
-<svg viewBox="0 0 320 190" role="img" aria-label="Graph with four vertices and connecting edges">
-<line x1="70" y1="50" x2="250" y2="50" stroke="#385779" stroke-width="4"/>
-<line x1="70" y1="50" x2="110" y2="145" stroke="#385779" stroke-width="4"/>
-<line x1="250" y1="50" x2="210" y2="145" stroke="#385779" stroke-width="4"/>
-<line x1="110" y1="145" x2="210" y2="145" stroke="#385779" stroke-width="4"/>
-<circle cx="70" cy="50" r="18" fill="#d6ad63"/>
-<circle cx="250" cy="50" r="18" fill="#d6ad63"/>
-<circle cx="110" cy="145" r="18" fill="#d6ad63"/>
-<circle cx="210" cy="145" r="18" fill="#d6ad63"/>
-<g fill="#17263c" font-size="13" text-anchor="middle" font-weight="bold">
-<text x="70" y="55">A</text><text x="250" y="55">B</text>
-<text x="110" y="150">C</text><text x="210" y="150">D</text>
-</g>
-</svg>
-<div class="diagram-caption">A simple graph representation with four vertices.</div>
-</div>
-<h3>Core connection</h3>
+<svg viewBox="0 0 320 190" role="img" aria-label="Four connected graph vertices">
+<g stroke="#385779" stroke-width="4"><path d="M70 50 L250 50 L210 145 L110 145 Z"/><path d="M70 50 L210 145"/></g>
+<g fill="#d6ad63"><circle cx="70" cy="50" r="18"/><circle cx="250" cy="50" r="18"/><circle cx="110" cy="145" r="18"/><circle cx="210" cy="145" r="18"/></g>
+<g fill="#17263c" font-size="13" text-anchor="middle" font-weight="bold"><text x="70" y="55">A</text><text x="250" y="55">B</text><text x="110" y="150">C</text><text x="210" y="150">D</text></g>
+</svg><div class="diagram-caption">A simple graph with four vertices.</div></div>
+<h2>Core connection</h2>
 <div class="formula">Problems → Graph Theory Properties → Graph Algorithms</div>
-<ul>
-<li>Represent the problem using vertices and edges.</li>
-<li>Identify useful graph properties.</li>
-<li>Apply a suitable graph algorithm.</li>
-</ul>
-<p>Graph Theory is useful in networks, routing, scheduling, connectivity and many other areas of computer science.</p>`
-},
-{
-title:"3. Basic Definition of a Graph",
-body:`
-<div class="eyebrow">FUNDAMENTALS</div>
-<h2>What is a Graph?</h2>
+<ul><li>Represent the problem using vertices and edges.</li><li>Identify useful graph properties.</li><li>Apply a suitable graph algorithm.</li></ul>
+<p>Graph Theory is useful in networks, routing, scheduling and connectivity.</p>`},
+{title:"Basic Definition of a Graph",body:`
+<div class="section-label">03 · Fundamentals</div>
+<h1>What is a Graph?</h1>
 <p>A graph is a mathematical structure consisting of a set of vertices and a set of edges connecting those vertices.</p>
 <div class="formula">G = (V, E)</div>
-<h3>1. Vertices (V)</h3>
-<p>Vertices are points, joints or nodes in a graph.</p>
+<h2>1. Vertices (V)</h2><p>Vertices are points, joints or nodes in a graph.</p>
 <div class="formula">V = {v₁, v₂, v₃}</div>
-<h3>2. Edges (E)</h3>
-<p>Edges are lines or branches connecting vertices.</p>
+<h2>2. Edges (E)</h2><p>Edges are lines or branches connecting vertices.</p>
 <div class="formula">E = {e₁, e₂}</div>
-<div class="diagram">
-<svg viewBox="0 0 320 150" role="img" aria-label="Three vertices and two edges">
-<line x1="65" y1="70" x2="160" y2="70" stroke="#385779" stroke-width="4"/>
-<line x1="160" y1="70" x2="255" y2="70" stroke="#385779" stroke-width="4"/>
-<circle cx="65" cy="70" r="19" fill="#d6ad63"/>
-<circle cx="160" cy="70" r="19" fill="#d6ad63"/>
-<circle cx="255" cy="70" r="19" fill="#d6ad63"/>
-<g fill="#17263c" text-anchor="middle" font-weight="bold">
-<text x="65" y="75">v₁</text><text x="160" y="75">v₂</text><text x="255" y="75">v₃</text>
-</g>
-<g fill="#385779" font-size="13" text-anchor="middle">
-<text x="112" y="55">e₁</text><text x="208" y="55">e₂</text>
-</g>
-</svg>
-</div>
-<h3>3. End vertices</h3>
-<p>The vertices associated with an edge are called its end vertices.</p>
-<p>If edge e₁ connects v₁ and v₂, then v₁ and v₂ are the end vertices of e₁.</p>
-<div class="callout">Remember: A graph is represented by identifying its vertices and edges.</div>`
-},
-{
-title:"4. Undirected vs Directed Graphs",
-body:`
-<div class="eyebrow">GRAPH TYPES</div>
-<h2>Undirected Graph</h2>
+<div class="diagram"><svg viewBox="0 0 320 150" role="img" aria-label="Three vertices joined by two edges">
+<path d="M65 70 H255" stroke="#385779" stroke-width="4"/>
+<g fill="#d6ad63"><circle cx="65" cy="70" r="19"/><circle cx="160" cy="70" r="19"/><circle cx="255" cy="70" r="19"/></g>
+<g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="65" y="75">v₁</text><text x="160" y="75">v₂</text><text x="255" y="75">v₃</text></g>
+<g fill="#385779" font-size="13" text-anchor="middle"><text x="112" y="52">e₁</text><text x="208" y="52">e₂</text></g></svg></div>
+<h2>3. End vertices</h2><p>The vertices associated with an edge are called its end vertices.</p>
+<p>If edge e₁ connects v₁ and v₂, then v₁ and v₂ are its end vertices.</p>
+<div class="callout">A graph is represented by identifying its vertices and edges.</div>`},
+{title:"Undirected vs Directed Graphs",body:`
+<div class="section-label">04 · Graph types</div>
+<h1>Undirected Graph</h1>
 <p>In an undirected graph, each edge is associated with an <b>unordered pair</b> of vertices.</p>
 <div class="formula">(v₁, v₂) = (v₂, v₁)</div>
 <p>There is no direction associated with the edge.</p>
-<div class="diagram">
-<svg viewBox="0 0 300 100" role="img" aria-label="Undirected edge between two vertices">
-<line x1="75" y1="48" x2="225" y2="48" stroke="#385779" stroke-width="5"/>
-<circle cx="75" cy="48" r="20" fill="#d6ad63"/>
-<circle cx="225" cy="48" r="20" fill="#d6ad63"/>
-<g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="53">v₁</text><text x="225" y="53">v₂</text></g>
-</svg>
-</div>
-<h2>Directed Graph</h2>
+<div class="diagram"><svg viewBox="0 0 300 100"><path d="M75 48 H225" stroke="#385779" stroke-width="5"/><g fill="#d6ad63"><circle cx="75" cy="48" r="20"/><circle cx="225" cy="48" r="20"/></g><g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="53">v₁</text><text x="225" y="53">v₂</text></g></svg></div>
+<h1>Directed Graph</h1>
 <p>In a directed graph, each edge is associated with an <b>ordered pair</b> of vertices.</p>
 <div class="formula">(v₁, v₂) ≠ (v₂, v₁)</div>
 <p>The edge has a direction, represented by an arrow.</p>
-<div class="diagram">
-<svg viewBox="0 0 300 100" role="img" aria-label="Directed edge from v2 to v1">
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#385779"/></marker></defs>
-<line x1="225" y1="48" x2="75" y2="48" stroke="#385779" stroke-width="4" marker-end="url(#arrow)"/>
-<circle cx="75" cy="48" r="20" fill="#d6ad63"/>
-<circle cx="225" cy="48" r="20" fill="#d6ad63"/>
-<g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="53">v₁</text><text x="225" y="53">v₂</text></g>
-</svg>
-<div class="diagram-caption">Arrow indicates direction from v₂ to v₁.</div>
-</div>
-<div class="callout"><b>GATE distinction:</b> Undirected edges use unordered pairs; directed edges use ordered pairs.</div>`
-},
-{
-title:"5. Special Edge Types",
-body:`
-<div class="eyebrow">IMPORTANT DEFINITIONS</div>
-<h2>Self-Loop / Loop</h2>
+<div class="diagram"><svg viewBox="0 0 300 100"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#385779"/></marker></defs><path d="M225 48 H75" stroke="#385779" stroke-width="4" marker-end="url(#arr)"/><g fill="#d6ad63"><circle cx="75" cy="48" r="20"/><circle cx="225" cy="48" r="20"/></g><g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="53">v₁</text><text x="225" y="53">v₂</text></g></svg><div class="diagram-caption">Arrow indicates direction from v₂ to v₁.</div></div>
+<div class="callout"><b>GATE distinction:</b> Undirected edges use unordered pairs; directed edges use ordered pairs.</div>`},
+{title:"Special Edge Types",body:`
+<div class="section-label">05 · Important definitions</div>
+<h1>Self-Loop / Loop</h1>
 <p>A self-loop is an edge whose two end vertices are the same vertex.</p>
 <div class="formula">e₃ = (v₃, v₃)</div>
-<div class="diagram">
-<svg viewBox="0 0 300 150" role="img" aria-label="A vertex with a self loop">
-<circle cx="150" cy="90" r="22" fill="#d6ad63"/>
-<text x="150" y="95" fill="#17263c" font-weight="bold" text-anchor="middle">v₃</text>
-<path d="M135 72 C75 5 225 5 165 72" fill="none" stroke="#385779" stroke-width="4"/>
-<text x="150" y="25" fill="#385779" text-anchor="middle">e₃</text>
-</svg>
-</div>
-<h2>Parallel Edges</h2>
+<div class="diagram"><svg viewBox="0 0 300 150"><circle cx="150" cy="90" r="22" fill="#d6ad63"/><text x="150" y="95" text-anchor="middle" fill="#17263c" font-weight="bold">v₃</text><path d="M135 72 C75 5 225 5 165 72" fill="none" stroke="#385779" stroke-width="4"/><text x="150" y="25" text-anchor="middle" fill="#385779">e₃</text></svg></div>
+<h1>Parallel Edges</h1>
 <p>Two or more edges associated with the same pair of end vertices are called parallel edges or multiple edges.</p>
 <div class="formula">e₅ = (v₄, v₅)<br>e₆ = (v₄, v₅)</div>
-<div class="diagram">
-<svg viewBox="0 0 300 145" role="img" aria-label="Two parallel edges joining two vertices">
-<path d="M75 70 Q150 0 225 70" fill="none" stroke="#385779" stroke-width="4"/>
-<path d="M75 70 Q150 140 225 70" fill="none" stroke="#b1833d" stroke-width="4"/>
-<circle cx="75" cy="70" r="20" fill="#d6ad63"/>
-<circle cx="225" cy="70" r="20" fill="#d6ad63"/>
-<g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="75">v₄</text><text x="225" y="75">v₅</text></g>
-<g fill="#385779" font-size="13" text-anchor="middle"><text x="150" y="30">e₅</text><text x="150" y="125">e₆</text></g>
-</svg>
-</div>
-<div class="callout">A graph with no self-loops and no parallel edges is called a simple graph.</div>`
-},
-{
-title:"6. Degree (Valency) of a Vertex",
-body:`
-<div class="eyebrow">HIGH-IMPORTANCE CONCEPT</div>
-<h2>Degree of a Vertex</h2>
+<div class="diagram"><svg viewBox="0 0 300 145"><path d="M75 70 Q150 0 225 70" fill="none" stroke="#385779" stroke-width="4"/><path d="M75 70 Q150 140 225 70" fill="none" stroke="#b1833d" stroke-width="4"/><g fill="#d6ad63"><circle cx="75" cy="70" r="20"/><circle cx="225" cy="70" r="20"/></g><g fill="#17263c" text-anchor="middle" font-weight="bold"><text x="75" y="75">v₄</text><text x="225" y="75">v₅</text></g><g fill="#385779" font-size="13" text-anchor="middle"><text x="150" y="30">e₅</text><text x="150" y="125">e₆</text></g></svg></div>
+<div class="callout">A graph with no self-loops and no parallel edges is called a simple graph.</div>`},
+{title:"Degree of a Vertex",body:`
+<div class="section-label">06 · High-importance concept</div>
+<h1>Degree (Valency)</h1>
 <p>The degree of a vertex vᵢ, written as d(vᵢ), is the number of edge-ends incident on that vertex.</p>
 <div class="formula">Degree = Number of incident edge-ends</div>
-<h3>Important rule: Self-loop</h3>
-<p>Each self-loop contributes <b>2</b> to the degree of its vertex because both ends of the edge are attached to the same vertex.</p>
-<div class="diagram">
-<svg viewBox="0 0 320 160" role="img" aria-label="Vertex with two ordinary edges and one loop">
-<line x1="160" y1="85" x2="55" y2="135" stroke="#385779" stroke-width="4"/>
-<line x1="160" y1="85" x2="265" y2="135" stroke="#385779" stroke-width="4"/>
-<path d="M145 65 C90 -5 230 -5 175 65" fill="none" stroke="#b1833d" stroke-width="4"/>
-<circle cx="160" cy="85" r="22" fill="#d6ad63"/>
-<circle cx="55" cy="135" r="14" fill="#d6ad63"/>
-<circle cx="265" cy="135" r="14" fill="#d6ad63"/>
-<text x="160" y="90" text-anchor="middle" fill="#17263c" font-weight="bold">v</text>
-<text x="160" y="20" text-anchor="middle" fill="#385779">Loop = 2</text>
-</svg>
-</div>
-<h3>Counting degree in this example</h3>
-<ul>
-<li>Two ordinary edges contribute 1 each.</li>
-<li>One self-loop contributes 2.</li>
-</ul>
-<div class="formula">d(v) = 1 + 1 + 2 = 4</div>
-<div class="callout"><b>Exam trap:</b> Never count a self-loop as only one when calculating degree.</div>`
-},
-{
-title:"7. Handshaking Theorem",
-body:`
-<div class="eyebrow">THEOREM 01</div>
-<h2>Handshaking Lemma</h2>
-<p>The sum of the degrees of all vertices in an undirected graph is always equal to twice the number of edges.</p>
-<div class="formula">∑ d(vᵢ) = 2|E|</div>
-<p>Where:</p>
-<ul>
-<li>d(vᵢ) = Degree of vertex vᵢ</li>
-<li>|E| = Total number of edges</li>
-</ul>
-<h3>Why does it work?</h3>
-<p>Every ordinary edge has two end vertices. Therefore, it contributes 1 to the degree of each end vertex.</p>
-<p>A self-loop also contributes two edge-ends to the degree of its vertex.</p>
-<p>Thus, every edge contributes exactly 2 to the total degree sum.</p>
-<div class="callout"><b>Conclusion:</b> Adding the degrees of all vertices counts every edge exactly twice.</div>
-<h3>Important consequence</h3>
-<div class="formula">Number of odd-degree vertices is always even.</div>
-<p>This follows because the total degree sum is twice an integer and therefore even.</p>`
-},
-{
-title:"8. Solved Example 1 — Degree Sum",
-body:`
-<div class="eyebrow">SOLVED PROBLEM 01</div>
-<h2>Degree Sum Check</h2>
-<div class="example">
-<div class="example-title">Given</div>
-<p>Number of vertices: n = 3</p>
-<p>Number of edges: e = 2</p>
-<p>Degrees:</p>
-<div class="formula">d(v₁) = 2<br>d(v₂) = 1<br>d(v₃) = 1</div>
-</div>
-<h3>Step 1: Calculate the sum of degrees</h3>
-<div class="formula">2 + 1 + 1 = 4</div>
-<h3>Step 2: Apply the Handshaking Lemma</h3>
-<div class="formula">2 × e = 2 × 2 = 4</div>
-<h3>Step 3: Compare both sides</h3>
-<div class="formula">∑ d(vᵢ) = 2|E| = 4</div>
-<div class="callout"><b>Answer:</b> The Handshaking Lemma is verified.</div>
-<h3>Degree distribution</h3>
-<ul>
-<li>One vertex has degree 2.</li>
-<li>Two vertices have degree 1.</li>
-</ul>`
-},
-{
-title:"9. Solved Example 2 — Finding Vertices",
-body:`
-<div class="eyebrow">SOLVED PROBLEM 02</div>
-<h2>Find the Number of Degree-5 Vertices</h2>
-<div class="example">
-<div class="example-title">Problem</div>
-<p>A graph has:</p>
-<ul>
-<li>n = 14 vertices</li>
-<li>e = 30 edges</li>
-<li>Every vertex has degree either 4 or 5.</li>
-</ul>
-<p>Find the number of vertices having degree 5.</p>
-</div>
-<h3>Step 1: Assume the unknown</h3>
-<p>Let x be the number of vertices having degree 5.</p>
-<p>Then the number of vertices having degree 4 is:</p>
-<div class="formula">14 − x</div>
-<h3>Step 2: Apply Handshaking Lemma</h3>
-<div class="formula">∑ d(vᵢ) = 2e = 2 × 30 = 60</div>
-<h3>Step 3: Form the equation</h3>
-<div class="formula">5x + 4(14 − x) = 60</div>
-<h3>Step 4: Solve</h3>
-<div class="formula">5x + 56 − 4x = 60<br>x + 56 = 60<br>x = 4</div>
-<div class="callout"><b>Final Answer:</b> 4 vertices have degree 5 and 10 vertices have degree 4.</div>`
-},
-{
-title:"10. GATE Practice — Test Yourself",
-body:`
-<div class="eyebrow">PRACTICE SET 01</div>
-<h2>Check Your Understanding</h2>
-<div class="question">
-<b>Q1.</b> A graph has 8 edges. What is the sum of degrees of all its vertices?
-<button onclick="answer(this,false)">A. 8</button>
-<button onclick="answer(this,true)">B. 16</button>
-<button onclick="answer(this,false)">C. 24</button>
-<button onclick="answer(this,false)">D. 32</button>
-<div class="answer"><b>Correct answer: B — 16.</b><br>By Handshaking Lemma, degree sum = 2 × 8 = 16.</div>
-</div>
-<div class="question">
-<b>Q2.</b> A vertex has 3 ordinary incident edges and 2 self-loops. What is its degree?
-<button onclick="answer(this,false)">A. 5</button>
-<button onclick="answer(this,false)">B. 6</button>
-<button onclick="answer(this,true)">C. 7</button>
-<button onclick="answer(this,false)">D. 8</button>
-<div class="answer"><b>Correct answer: C — 7.</b><br>Three ordinary edges contribute 3, and two loops contribute 4. T
+<h2>Important rule: Self-loop</h2>
+<p>Each self-loop contributes <b>2</b> to the degree of its vertex because both ends of the edge are
